@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { isLease, UPCOMING, type Currency, type UpcomingItem } from './data/mock';
 import { useHotkey, useSimulatedQuery } from './lib/hooks';
 import { cx } from './lib/format';
@@ -16,6 +16,7 @@ function Home() {
   const [items, setItems] = useState<UpcomingItem[]>(UPCOMING);
   const [currency, setCurrency] = useState<Currency>('GEL');
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileNav, setMobileNav] = useState(false);
   const [active, setActive] = useState('home');
   const [branch, setBranch] = useState('All');
   const [readings, setReadings] = useState(119);
@@ -37,6 +38,7 @@ function Home() {
   const openPalette = useCallback(() => setPaletteOpen(true), []);
   const openAi = useCallback((q?: string) => setAi({ open: true, q }), []);
   useHotkey('k', openPalette);
+  useEffect(() => { if (!mobileNav) return; const esc = (e: KeyboardEvent) => e.key === 'Escape' && setMobileNav(false); document.addEventListener('keydown', esc); return () => document.removeEventListener('keydown', esc); }, [mobileNav]);
   useHotkey('j', useCallback(() => openAi(), [openAi]));
 
   const navigate = useCallback((id: string) => {
@@ -54,9 +56,9 @@ function Home() {
   return (
     <div className={cx('app', collapsed && 'is-collapsed')}>
       <a href="#main" className="skip-link">Skip to content</a>
-      <TopBar readings={readings} onOpenPalette={openPalette} onOpenAi={() => openAi()} />
+      <TopBar readings={readings} onOpenPalette={openPalette} onOpenAi={() => openAi()} onOpenMenu={() => setMobileNav(true)} />
       <div className="body">
-        <Sidebar collapsed={collapsed} onToggle={() => setCollapsed((c) => !c)} active={active} onNavigate={navigate} onAsk={openAi} />
+        <Sidebar collapsed={collapsed} onToggle={() => setCollapsed((c) => !c)} active={active} onNavigate={(id) => { setMobileNav(false); navigate(id); }} onAsk={(q) => { setMobileNav(false); openAi(q); }} mobileOpen={mobileNav} onCloseMobile={() => setMobileNav(false)} />
         <main id="main" className="main">
           <PageHeader currency={currency} setCurrency={setCurrency} />
           <div className="content">
