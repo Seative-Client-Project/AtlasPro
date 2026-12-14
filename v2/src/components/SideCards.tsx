@@ -18,8 +18,7 @@ export function PortfolioSetup({ loading, onContinue }: { loading: boolean; onCo
         <Button variant="inset" size="sm" className="btn--chip btn--arrow" trailing={ArrowRight02Icon} onClick={onContinue}>Continue setup</Button>
       </div>
       <div className="setup__bar" role="progressbar" aria-valuemin={0} aria-valuemax={SETUP.total} aria-valuenow={SETUP.done} aria-label={`${SETUP.done} of ${SETUP.total} branches fully set up`}>
-        <span className="setup__done" style={{ width: grow ? `calc(${pct}% - 0px)` : 0 }} />
-        <span className="setup__left hatch" />
+        <span className="setup__done" style={{ width: grow ? `${pct}%` : 0 }} />
       </div>
       <div className="row-between">
         <p className="setup__label">{loading ? <Skeleton w={130} h={16} /> : <><span className="t-body-lsb">{SETUP.done} branches</span><span className="t-small muted">fully set up</span></>}</p>
@@ -82,6 +81,27 @@ export function KeyLeaseDates({ loading, onReview }: { loading: boolean; onRevie
 }
 
 /* ---------------- Branches to finish ---------------- */
+/** Segmented ring from Figma: 50×50, ring 4.5px (inner radius 82%), segments start at 12 o'clock, 7.2° gaps. */
+function arc(r: number, a0: number, a1: number) {
+  const p = (a: number) => [25 + r * Math.cos((a * Math.PI) / 180), 25 + r * Math.sin((a * Math.PI) / 180)].map((v) => v.toFixed(3)).join(' ');
+  return `M ${p(a0)} A ${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${p(a1)}`;
+}
+function StepRing({ done, steps, delay }: { done: number; steps: number; delay: number }) {
+  const span = 360 / steps, gap = 7.2, r = 22.75;
+  return (
+    <span className="ring" role="img" aria-label={`${done} of ${steps} steps done`}>
+      <svg viewBox="0 0 50 50" width="50" height="50" aria-hidden="true">
+        {Array.from({ length: steps }, (_, i) => {
+          const a0 = -90 + i * span + (i ? 0.75 : 0);
+          return <path key={i} d={arc(r, a0, a0 + span - gap)} className={cx('ring__seg', i < done && 'is-done')} pathLength={1}
+            style={{ animationDelay: `${delay + i * 120}ms` }} />;
+        })}
+      </svg>
+      <span className="ring__label tabular">{done}/{steps}</span>
+    </span>
+  );
+}
+
 export function BranchesToFinish({ loading, onOpen }: { loading: boolean; onOpen: (name: string) => void }) {
   return (
     <section className="card finish" aria-labelledby="finish-title">
@@ -90,18 +110,18 @@ export function BranchesToFinish({ loading, onOpen }: { loading: boolean; onOpen
         <h2 id="finish-title" className="t-panel grow">Branches to finish</h2>
         <a href="#branches" className="link link--sb" onClick={(e) => { e.preventDefault(); onOpen('all'); }}>View all</a>
       </div>
-      {BRANCHES_TO_FINISH.map((b, i) => (
-        <button key={b.id} className="finish__row" onClick={() => onOpen(b.name)} style={{ animationDelay: `${i * 80}ms` }} aria-label={`${b.name}: ${b.done} of ${b.steps} steps. Next: ${b.next}`}>
-          {loading ? <Skeleton w={50} h={50} r={12} /> : <img className="finish__photo" src={photo(b.photo)} alt="" width={50} height={50} />}
-          <span className="finish__body">
-            <span className="row-between"><span className="t-body-lsb truncate">{b.name}</span><span className="t-small-m muted">{b.done} of {b.steps} steps</span></span>
-            <span className="steps" aria-hidden="true">
-              {Array.from({ length: b.steps }, (_, s) => <span key={s} className={cx('step', s < b.done ? 'is-done' : 'hatch')} style={{ animationDelay: `${300 + i * 80 + s * 70}ms` }} />)}
+      <div className="finish__list">
+        {BRANCHES_TO_FINISH.map((b, i) => (
+          <button key={b.id} className="finish__row" onClick={() => onOpen(b.name)} style={{ animationDelay: `${i * 80}ms` }} aria-label={`${b.name}: ${b.done} of ${b.steps} steps. Next: ${b.next}`}>
+            {loading ? <Skeleton w={50} h={50} r={12} /> : <img className="finish__photo" src={photo(b.photo)} alt="" width={50} height={50} />}
+            <span className="finish__body">
+              <span className="t-body-lsb truncate">{b.name}</span>
+              <span className="t-small muted truncate">{b.city} · Next: {b.next}</span>
             </span>
-            <span className="t-small muted">{b.city} · Next: {b.next}</span>
-          </span>
-        </button>
-      ))}
+            {loading ? <Skeleton w={50} h={50} r={25} /> : <StepRing done={b.done} steps={b.steps} delay={300 + i * 120} />}
+          </button>
+        ))}
+      </div>
     </section>
   );
 }

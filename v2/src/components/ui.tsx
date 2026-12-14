@@ -1,12 +1,15 @@
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
 import { ArrowDown01Icon, Cancel01Icon, Tick02Icon } from '../icons';
-import { useCallback, useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../lib/format';
 import { useClickOutside } from '../lib/hooks';
 
 export function Icon({ icon, size = 20, className, strokeWidth }: { icon: IconSvgElement; size?: number; className?: string; strokeWidth?: number }) {
-  // No default stroke override: each path keeps the exact stroke width exported from Figma.
-  return <HugeiconsIcon icon={icon} size={size} strokeWidth={strokeWidth} color="currentColor" className={cx('icon', className)} aria-hidden="true" />;
+  // As in Figma, an icon keeps its line weight at every size (1.5px lines, 2px dots at 16, 18 or 20px),
+  // so each path's stroke is scaled back from the 24px artboard to the rendered size.
+  const data = useMemo(() => (strokeWidth !== undefined ? icon : icon.map(([tag, attrs]) => [tag, attrs.strokeWidth
+    ? { ...attrs, strokeWidth: String((Number(attrs.strokeWidth) * 24) / size) } : attrs])) as unknown as IconSvgElement, [icon, size, strokeWidth]);
+  return <HugeiconsIcon icon={data} size={size} strokeWidth={strokeWidth} color="currentColor" className={cx('icon', className)} aria-hidden="true" />;
 }
 
 export function Spinner({ size = 16, label }: { size?: number; label?: string }) {
