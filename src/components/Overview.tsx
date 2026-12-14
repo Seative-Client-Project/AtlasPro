@@ -1,6 +1,6 @@
-import { ArrowUpRight01Icon, BalanceScaleIcon, ChartIncreaseIcon, Csv01Icon, Download04Icon, Pdf01Icon, Store01Icon, Xls01Icon } from '@hugeicons/core-free-icons';
+import { ArrowUpRight01Icon, BalanceScaleIcon, ChartIncreaseIcon, Csv01Icon, Download04Icon, Pdf01Icon, Store01Icon, Xls01Icon } from '../icons';
 import type { IconSvgElement } from '@hugeicons/react';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { PORTFOLIO, RATES, SYMBOL, type Currency } from '../data/mock';
 import { cx } from '../lib/format';
 import { useCountUp } from '../lib/hooks';
@@ -66,8 +66,27 @@ function Count({ to, decimals = 0, prefix = '' }: { to: number; decimals?: numbe
 
 export function KpiRow({ loading, currency, leftToPay, openPayments }: { loading: boolean; currency: Currency; leftToPay: number; openPayments: number }) {
   const rate = RATES[currency];
+  const track = useRef<HTMLDivElement>(null);
+  const [slide, setSlide] = useState(0);
+  // Mobile: the three cards become a swipe slider (native scroll-snap) with dots.
+  useEffect(() => {
+    const el = track.current; if (!el) return;
+    const onScroll = () => {
+      const cards = Array.from(el.children) as HTMLElement[];
+      const mid = el.scrollLeft + el.clientWidth / 2;
+      let best = 0, dist = Infinity;
+      cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft - el.offsetLeft + c.offsetWidth / 2 - mid); if (d < dist) { dist = d; best = i; } });
+      setSlide(best);
+    };
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => el.removeEventListener('scroll', onScroll);
+  }, []);
+  const goTo = (i: number) => { const el = track.current; const c = el?.children[i] as HTMLElement | undefined; if (el && c) el.scrollTo({ left: c.offsetLeft - el.offsetLeft, behavior: 'smooth' }); };
+  const titles = ['Branches', 'Left to pay in December', 'Acquisitions 2026'];
   return (
-    <section className="kpi-row" aria-label="Key figures">
+    <section className="kpi-slider" aria-label="Key figures" aria-roledescription="carousel"
+      onKeyDown={(e) => { if (e.key === 'ArrowRight') goTo(Math.min(2, slide + 1)); if (e.key === 'ArrowLeft') goTo(Math.max(0, slide - 1)); }}>
+    <div className="kpi-row" ref={track}>
       <KpiCard loading={loading} title="Branches" icon={Store01Icon} href="branches"
         value={<span className="t-kpi"><Count to={PORTFOLIO.branches} /></span>}
         meta={<><Pill tone="green">{PORTFOLIO.leased} leased</Pill><span className="t-small muted">{PORTFOLIO.owned} owned</span></>} />
@@ -77,6 +96,10 @@ export function KpiRow({ loading, currency, leftToPay, openPayments }: { loading
       <KpiCard loading={loading} title="Acquisitions 2026" icon={ChartIncreaseIcon} href="expansion"
         value={<span className="t-kpi"><Count to={PORTFOLIO.acquisitionsDone} /><span className="t-value muted"> of {PORTFOLIO.acquisitionsGoal}</span></span>}
         meta={<><Pill tone="orange">{PORTFOLIO.acquisitionsGoal - PORTFOLIO.acquisitionsDone} to go</Pill><span className="t-small muted">{PORTFOLIO.goals} goals</span></>} />
+    </div>
+    <div className="kpi-dots" role="tablist" aria-label="Choose a figure">
+      {titles.map((t, i) => <button key={t} role="tab" aria-selected={slide === i} aria-label={t} className={cx('kpi-dot', slide === i && 'is-active')} onClick={() => goTo(i)} />)}
+    </div>
     </section>
   );
 }

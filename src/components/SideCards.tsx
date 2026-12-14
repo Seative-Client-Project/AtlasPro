@@ -1,4 +1,4 @@
-import { ArrowRight02Icon, Calendar03Icon, Store01Icon, UserGroupIcon } from '@hugeicons/core-free-icons';
+import { ArrowRight02Icon, Calendar03Icon, Store01Icon, UserGroupIcon } from '../icons';
 import type { IconSvgElement } from '@hugeicons/react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { BRANCHES_FULLY_SET_UP, BRANCHES_TO_FINISH, KEY_LEASE_DATES, PORTFOLIO, TEAM } from '../data/mock';

@@ -1,7 +1,7 @@
 import {
   Alert02Icon, ArrowDown02Icon, ArrowLeft01Icon, ArrowRight01Icon, ArrowRight02Icon, ArrowUp02Icon, Calendar03Icon,
   CheckmarkCircle02Icon, DropletIcon, FlashIcon, InboxIcon, Money04Icon, RefreshIcon, Search01Icon, SearchRemoveIcon, Cancel01Icon, Tick02Icon,
-} from '@hugeicons/core-free-icons';
+} from '../icons';
 import type { IconSvgElement } from '@hugeicons/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { isLease, KIND_LABEL, type Currency, type ItemKind, type UpcomingItem } from '../data/mock';

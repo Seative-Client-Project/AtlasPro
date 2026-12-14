@@ -1,8 +1,8 @@
 import {
   Analytics01Icon, Building03Icon, ChartIncreaseIcon, ContractsIcon, DatabaseIcon, File02Icon, HeadsetIcon, HelpCircleIcon, Home01Icon,
   Invoice03Icon, Logout01Icon, MapsIcon, Notification01Icon, Search01Icon, Settings01Icon, SidebarLeftIcon, SidebarRightIcon, SparklesIcon,
-  Store01Icon, UserCircleIcon, UserGroupIcon, Add01Icon,
-} from '@hugeicons/core-free-icons';
+  Store01Icon, UserCircleIcon, UserGroupIcon, Add01Icon, Menu01Icon, Cancel01Icon,
+} from '../icons';
 import type { IconSvgElement } from '@hugeicons/react';
 import logo from '../assets/atlaspro-logo.svg';
 import { NOTIFICATIONS, type Notice } from '../data/mock';
@@ -13,12 +13,13 @@ import { useToast } from './Toast';
 import { useState } from 'react';
 
 /* ---------------- Top bar ---------------- */
-export function TopBar({ readings, onOpenPalette, onOpenAi }: { readings: number; onOpenPalette: () => void; onOpenAi: () => void }) {
+export function TopBar({ readings, onOpenPalette, onOpenAi, onOpenMenu }: { readings: number; onOpenPalette: () => void; onOpenAi: () => void; onOpenMenu: () => void }) {
   const toast = useToast();
   const [notices, setNotices] = useState<Notice[]>(NOTIFICATIONS);
   const unread = notices.filter((n) => n.unread).length;
   return (
     <header className="topbar">
+      <IconButton icon={Menu01Icon} label="Open menu" className="topbar__menu" variant="surface" size={44} onClick={onOpenMenu} tooltip={false} />
       <a href="#" className="topbar__logo" aria-label="Atlaspro home"><img src={logo} alt="Atlaspro" width={162} height={36} /></a>
 
       <Dropdown label="Switch workspace" width={260}
@@ -107,7 +108,7 @@ const NAV: (NavDef | string)[] = [
   { id: 'backups', label: 'Backups', icon: DatabaseIcon },
 ];
 
-export function Sidebar({ collapsed, onToggle, active, onNavigate, onAsk }: { collapsed: boolean; onToggle: () => void; active: string; onNavigate: (id: string) => void; onAsk: (q?: string) => void }) {
+export function Sidebar({ collapsed, onToggle, active, onNavigate, onAsk, mobileOpen = false, onCloseMobile }: { collapsed: boolean; onToggle: () => void; active: string; onNavigate: (id: string) => void; onAsk: (q?: string) => void; mobileOpen?: boolean; onCloseMobile?: () => void }) {
   const item = (n: NavDef) => {
     const btn = (
       <button key={n.id} className={cx('nav', active === n.id && 'is-active', n.disabled && 'is-disabled')}
@@ -121,7 +122,13 @@ export function Sidebar({ collapsed, onToggle, active, onNavigate, onAsk }: { co
     return collapsed || n.disabled ? <Tooltip key={n.id} side="right" text={n.disabled ?? n.label}>{btn}</Tooltip> : btn;
   };
   return (
-    <nav className={cx('sidebar', collapsed && 'is-collapsed')} aria-label="Main">
+    <>
+    <div className={cx('sidebar-scrim', mobileOpen && 'is-open')} onClick={onCloseMobile} aria-hidden="true" />
+    <nav className={cx('sidebar', collapsed && 'is-collapsed', mobileOpen && 'is-mobile-open')} aria-label="Main">
+      <div className="sidebar__mobile-head">
+        <img src={logo} alt="Atlaspro" width={126} height={28} />
+        <IconButton icon={Cancel01Icon} label="Close menu" variant="surface" size={40} iconSize={18} onClick={onCloseMobile} tooltip={false} />
+      </div>
       <div className="sidebar__nav">
         {NAV.map((n) => (typeof n === 'string' ? <div key={n} className="nav-section">{n}</div> : item(n)))}
       </div>
@@ -154,5 +161,6 @@ export function Sidebar({ collapsed, onToggle, active, onNavigate, onAsk }: { co
         </Tooltip>
       </div>
     </nav>
+    </>
   );
 }

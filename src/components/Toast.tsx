@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from 'react';
-import { Alert02Icon, CheckmarkCircle02Icon, InformationCircleIcon } from '@hugeicons/core-free-icons';
+import { Alert02Icon, CheckmarkCircle02Icon, InformationCircleIcon } from '../icons';
 import { Icon } from './ui';
 import { cx } from '../lib/format';
 

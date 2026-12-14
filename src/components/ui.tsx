@@ -1,10 +1,11 @@
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
-import { ArrowDown01Icon, Cancel01Icon, Tick02Icon } from '@hugeicons/core-free-icons';
+import { ArrowDown01Icon, Cancel01Icon, Tick02Icon } from '../icons';
 import { useCallback, useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../lib/format';
 import { useClickOutside } from '../lib/hooks';
 
-export function Icon({ icon, size = 20, className, strokeWidth = 1.6 }: { icon: IconSvgElement; size?: number; className?: string; strokeWidth?: number }) {
+export function Icon({ icon, size = 20, className, strokeWidth }: { icon: IconSvgElement; size?: number; className?: string; strokeWidth?: number }) {
+  // No default stroke override: each path keeps the exact stroke width exported from Figma.
   return <HugeiconsIcon icon={icon} size={size} strokeWidth={strokeWidth} color="currentColor" className={cx('icon', className)} aria-hidden="true" />;
 }
 

@@ -1,4 +1,4 @@
-import { Calendar03Icon, Cancel01Icon, Home01Icon, Location01Icon, Money04Icon, Search01Icon, SentIcon, SparklesIcon, Store01Icon } from '@hugeicons/core-free-icons';
+import { Calendar03Icon, Cancel01Icon, Home01Icon, Location01Icon, Money04Icon, Search01Icon, SentIcon, SparklesIcon, Store01Icon } from '../icons';
 import type { IconSvgElement } from '@hugeicons/react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { isLease, KEY_LEASE_DATES, KIND_LABEL, type Currency, type UpcomingItem } from '../data/mock';
