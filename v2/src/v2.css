@@ -127,7 +127,8 @@ button.pillbox:active { transform: scale(.99); }
 .btn--inset { background: var(--inset); }
 .btn--inset:hover:not(:disabled) { background: var(--ink); color: var(--inverse); }
 .btn--inset:hover:not(:disabled) .btn__trail { color: var(--inverse); }
-.btn--row.btn--inset:hover:not(:disabled) { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.btn--row.btn--inset { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.btn--row.btn--inset:hover:not(:disabled) { background: var(--ink); color: var(--inverse); }
 .btn--outline { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
 .btn--outline:hover:not(:disabled), .btn--outline.is-open { box-shadow: inset 0 0 0 1px #bdbdbd; }
 .btn--outline.is-filtered { box-shadow: inset 0 0 0 1.5px var(--blue); background: #f5f9ff; }
