@@ -110,7 +110,7 @@ export const Upcoming = forwardRef<HTMLElement, Props>(function Upcoming({ items
             items={[{ id: 'all', label: 'All', selected: owner === 'all' }, ...PEOPLE.map((p) => ({ id: p.id, label: p.name, selected: owner === p.id }))]}
             onSelect={setOwner}
             trigger={({ open: o, toggle, ref: r }) => (
-              <Button ref={r} variant="outline" className={cx('btn--tool', o && 'is-open', owner !== 'all' && 'is-filtered')} trailing="chevron" onClick={toggle} aria-expanded={o} aria-haspopup="menu">
+              <Button ref={r} variant="outline" className={cx('btn--tool', o && 'is-open', owner !== 'all' && 'is-filtered')} title={`Responsible: ${owner === 'all' ? 'All' : person(owner).name}`} trailing="chevron" onClick={toggle} aria-expanded={o} aria-haspopup="menu">
                 Responsible: {owner === 'all' ? 'All' : person(owner).name}
               </Button>
             )} />
@@ -118,7 +118,7 @@ export const Upcoming = forwardRef<HTMLElement, Props>(function Upcoming({ items
             items={[{ id: 'all', label: 'All', selected: branchFilter === 'all' }, ...BRANCHES.map((b) => ({ id: b.id, label: b.label, hint: b.city, selected: branchFilter === b.id }))]}
             onSelect={setBranchFilter}
             trigger={({ open: o, toggle, ref: r }) => (
-              <Button ref={r} variant="outline" className={cx('btn--tool', o && 'is-open', branchFilter !== 'all' && 'is-filtered')} trailing="chevron" onClick={toggle} aria-expanded={o} aria-haspopup="menu">
+              <Button ref={r} variant="outline" className={cx('btn--tool', o && 'is-open', branchFilter !== 'all' && 'is-filtered')} title={`Branch: ${branchFilter === 'all' ? 'All' : branch(branchFilter).label}`} trailing="chevron" onClick={toggle} aria-expanded={o} aria-haspopup="menu">
                 Branch: {branchFilter === 'all' ? 'All' : branch(branchFilter).label}
               </Button>
             )} />

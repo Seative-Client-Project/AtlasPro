@@ -359,6 +359,15 @@ button.date-row:hover, button.member:hover { background: #f8f9fb; }
 .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 15px; color: var(--ink); }
 .search input::placeholder { color: var(--muted); }
 .search input:focus-visible { box-shadow: none; }
+/* Filters stay on one row on every screen bigger than a phone; a long pick shortens with an ellipsis. */
+@media (min-width: 761px) {
+  .toolbar { flex-wrap: nowrap; }
+  .toolbar > .search { min-width: 120px; }
+  .toolbar > .dropdown { min-width: 0; }
+  .toolbar > .dropdown:nth-child(2), .toolbar > .dropdown:last-child { flex: none; }
+  .toolbar > .dropdown .btn { min-width: 0; max-width: 100%; }
+  .toolbar > .dropdown .btn__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
 .filter-btn { position: relative; display: inline-flex; }
 .icon-btn.is-filtered { box-shadow: inset 0 0 0 1.5px var(--blue); background: #f6faff; }
 .filter-count { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--pill); background: var(--blue); color: var(--inverse); font-size: 11px; line-height: 18px; text-align: center; pointer-events: none; }
