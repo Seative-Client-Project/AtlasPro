@@ -487,6 +487,8 @@ button.date-row:hover, button.member:hover { background: #f8f9fb; }
   .kpis::-webkit-scrollbar { display: none; }
   .kpi { flex: 0 0 min(78vw, 300px); min-height: 0; scroll-snap-align: start; }
   .kpi:hover { transform: none; }
+  .kpis.is-dragging { cursor: grabbing; user-select: none; }
+  .kpis.is-dragging .kpi { pointer-events: none; }
   .chart__cols { left: 48px; }
   .chart__cols .col:nth-child(even) .col__label { visibility: hidden; }
   .toolbar > .dropdown { flex: 1 1 40%; }

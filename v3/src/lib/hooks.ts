@@ -70,3 +70,82 @@ export function useHotkey(key: string, handler: () => void) {
     return () => window.removeEventListener('keydown', on);
   }, [key, handler]);
 }
+
+/**
+ * Lets a mouse drag a sideways-scrolling row (touch and trackpads already scroll it natively).
+ * After a drag it snaps to the nearest child and swallows the click so nothing opens by accident.
+ */
+export function useDragScroll<T extends HTMLElement>(ref: RefObject<T | null>) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let startX = 0;
+    let startLeft = 0;
+    let down = false;
+    let moved = false;
+
+    const snapToNearest = () => {
+      const kids = Array.from(el.children) as HTMLElement[];
+      if (!kids.length) return;
+      const pad = parseFloat(getComputedStyle(el).paddingLeft) || 0;
+      let best = 0;
+      let bestDist = Infinity;
+      for (const k of kids) {
+        const target = k.offsetLeft - pad;
+        const d = Math.abs(target - el.scrollLeft);
+        if (d < bestDist) { bestDist = d; best = target; }
+      }
+      el.scrollTo({ left: best, behavior: 'smooth' });
+    };
+
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (el.scrollWidth <= el.clientWidth + 1) return;
+      down = true;
+      moved = false;
+      startX = e.clientX;
+      startLeft = el.scrollLeft;
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) < 5) return;
+      if (!moved) {
+        moved = true;
+        el.style.scrollSnapType = 'none';
+        el.style.scrollBehavior = 'auto';
+        el.classList.add('is-dragging');
+      }
+      el.scrollLeft = startLeft - dx;
+      e.preventDefault();
+    };
+    const onUp = () => {
+      if (!down) return;
+      down = false;
+      if (moved) {
+        el.classList.remove('is-dragging');
+        snapToNearest();
+        window.setTimeout(() => { el.style.scrollSnapType = ''; el.style.scrollBehavior = ''; }, 400);
+      }
+    };
+    const onClick = (e: MouseEvent) => {
+      if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+    };
+    const onDragStart = (e: DragEvent) => { if (down) e.preventDefault(); };
+
+    el.addEventListener('pointerdown', onDown);
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+    el.addEventListener('click', onClick, true);
+    el.addEventListener('dragstart', onDragStart);
+    return () => {
+      el.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+      el.removeEventListener('click', onClick, true);
+      el.removeEventListener('dragstart', onDragStart);
+    };
+  }, [ref]);
+}

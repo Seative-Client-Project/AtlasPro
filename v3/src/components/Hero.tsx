@@ -1,9 +1,9 @@
 import type { IconSvgElement } from '@hugeicons/react';
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { KPI, RATES, SYMBOL, THIS_WEEK, WEEKS, type Currency } from '../data/mock';
 import { Alert02Icon, ArrowUpRight01Icon, Calendar03Icon, Store01Icon, StoreAdd01Icon, Wallet01Icon } from '../icons';
 import { cx, formatDate } from '../lib/format';
-import { useCountUp } from '../lib/hooks';
+import { useCountUp, useDragScroll } from '../lib/hooks';
 import { Dropdown, Icon, IconButton, Skeleton } from './ui';
 
 /* ---------------- KPI cards ---------------- */
@@ -42,8 +42,10 @@ export function KpiGrid({ loading, currency, leftToPay, decPayments, overdue, to
   onNavigate: (page: string) => void; onOverdue: () => void;
 }) {
   const go = !loading;
+  const row = useRef<HTMLDivElement>(null);
+  useDragScroll(row);
   return (
-    <div className="kpis">
+    <div className="kpis" ref={row}>
       <Kpi title="Branches" tone="blue" icon={Store01Icon} loading={loading} value={<Count n={KPI.branches} animate={go} />}
         foot={`${KPI.leased} leased · ${KPI.owned} owned`} openLabel="Open branches" onOpen={() => onNavigate('Branches')} />
       <Kpi title="Left to pay in December" tone="violet" icon={Wallet01Icon} loading={loading} value={<Money gel={leftToPay} currency={currency} animate={go} />}
