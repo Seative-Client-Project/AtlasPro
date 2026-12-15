@@ -112,7 +112,7 @@ export function WeekChart({ currency, loading }: { currency: Currency; loading: 
                     <span className="bar bar--rent" style={{ height: rh, animationDelay: `${i * 50}ms` }} />
                   </>}
                   {on && !loading && (
-                    <span className="chart-tip" role="tooltip" style={{ bottom: Math.max(rh + uh - 46, 8) }}>
+                    <span className="chart-tip" role="tooltip" style={{ bottom: Math.max(rh + uh - 40, 8) }}>
                       <span className="chart-tip__title">{now ? 'This week · ' : 'Week of '}{label}</span>
                       <span>Rent {k(w.rent, currency)}</span>
                       <span>Utilities {k(w.utilities, currency)}</span>

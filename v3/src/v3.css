@@ -240,7 +240,7 @@ input { font: inherit; color: inherit; }
 .topbar__logo { border-radius: 8px; flex: none; }
 .icon-btn.topbar__menu { display: none; }
 .pill-box { display: flex; align-items: center; background: var(--surface); border-radius: var(--pill); padding: 6px; gap: 2px; box-shadow: var(--shadow-card); flex: none; }
-.workspace { gap: 4px; padding-right: 6px; transition: box-shadow .15s; }
+.workspace { gap: 4px; padding: 8px 6px; transition: box-shadow .15s; }
 .workspace .t-ws { margin-left: 0; }
 .workspace:hover, .workspace.is-open { box-shadow: var(--shadow-hover); }
 .workspace__logo { width: 40px; height: 40px; border-radius: 50%; background: var(--workspace); color: var(--inverse); display: grid; place-items: center; transition: transform .2s var(--ease); }
@@ -252,7 +252,7 @@ input { font: inherit; color: inherit; }
 .nav__item:active { transform: scale(.97); }
 .nav__item.is-active { background: var(--blue); color: var(--inverse); }
 .nav__mobile-head, .nav-scrim { display: none; }
-.account { display: flex; align-items: center; gap: 16px; flex: none; }
+.account { display: flex; align-items: center; gap: 24px; flex: none; }
 .notif { position: relative; display: inline-flex; }
 .notif__badge { position: absolute; top: 4px; right: 4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--pill); background: var(--rose); color: var(--inverse); font-size: 11px; line-height: 18px; font-weight: 500; text-align: center; box-shadow: 0 0 0 2px var(--surface); pointer-events: none; animation: pop .35s var(--ease) .4s both; }
 .notif-item { align-items: flex-start; }
@@ -266,7 +266,7 @@ input { font: inherit; color: inherit; }
 .page-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .page-head__title { gap: 6px; }
 .page-actions { display: flex; gap: 10px; }
-.page-actions .btn--surface .btn__label { display: inline-flex; gap: 4px; }
+.page-actions .btn--surface .btn__label { display: inline-flex; gap: 8px; }
 
 /* ---------- KPI cards ---------- */
 .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; flex: 1; }
