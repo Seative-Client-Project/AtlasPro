@@ -226,7 +226,7 @@ input { font: inherit; color: inherit; }
 .menu__item:hover, .menu__item:focus-visible { background: var(--tile); }
 
 /* ---------- layout ---------- */
-.app { padding: 20px 48px 20px; display: flex; flex-direction: column; gap: 32px; max-width: 1760px; margin: 0 auto; }
+.app { padding: 20px 48px 20px; overflow-x: clip; display: flex; flex-direction: column; gap: 32px; max-width: 1760px; margin: 0 auto; }
 .page { display: flex; flex-direction: column; gap: 24px; }
 .hero { display: grid; grid-template-columns: minmax(0, 720fr) minmax(0, 760fr); gap: 24px; }
 .hero__left { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
