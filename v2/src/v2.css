@@ -314,13 +314,13 @@ button.bill:active { transform: none; }
 .state__icon--red { background: #fef3f2; color: var(--red); }
 .upcoming__foot { display: flex; align-items: center; gap: 6px; padding-left: 4px; flex-wrap: wrap; }
 .pager { display: flex; gap: 6px; }
-.pager__btn { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--inset); font-size: 14px; line-height: 15px; font-weight: 500; transition: background .15s, color .15s, transform .1s; }
-.pager__btn:hover:not(.is-active):not(.pager__gap) { background: #e2e2e2; }
+.pager__btn { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--inset); font-size: 14px; line-height: 15px; font-weight: 500; transition: background .15s, color .15s, box-shadow .15s, transform .1s; }
+.pager__btn:hover:not(.is-active):not(.pager__gap):not(:disabled) { box-shadow: 0 0 0 1px var(--ink); }
 .pager__btn:active:not(.pager__gap) { transform: scale(.92); }
 .pager__btn.is-active { background: var(--ink); color: var(--inverse); }
 .pager__gap { cursor: default; }
 .pager__next { background: var(--surface); color: var(--ink); }
-.pager__next:disabled { opacity: .45; cursor: default; }
+.pager__next:disabled { opacity: .45; cursor: not-allowed; }
 .btn--view { height: 36px; padding: 0 14px; }
 
 /* ---------- team + ask AI ---------- */
