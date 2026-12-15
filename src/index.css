@@ -182,10 +182,11 @@ button.pillbox:active { transform: scale(.99); }
 .sidebar__nav { display: flex; flex-direction: column; gap: 2px; }
 .sidebar__spacer { flex: 1; min-height: 24px; }
 .sidebar__foot { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; }
-.sidebar__home { display: flex; align-items: center; gap: 4px; }
+.sidebar__home { display: flex; align-items: center; gap: 8px; }
 .sidebar__home > :first-child { flex: 1; min-width: 0; }
-.sidebar__toggle { width: 44px; height: 44px; flex: none; border-radius: var(--pill); display: grid; place-items: center; color: var(--muted); transition: background .15s, color .15s; }
-.sidebar__toggle:hover { background: rgb(0 0 0 / .05); color: var(--ink); }
+.sidebar__toggle { width: 44px; height: 44px; flex: none; border-radius: var(--pill); display: grid; place-items: center; background: var(--surface); color: var(--ink); cursor: pointer; transition: box-shadow .15s, transform .1s; }
+.sidebar__toggle:hover { box-shadow: 0 0 0 1px var(--ink); }
+.sidebar__toggle:active { transform: scale(.96); }
 .app.is-collapsed .sidebar__home { flex-direction: column; align-items: stretch; gap: 2px; }
 .app.is-collapsed .sidebar__home > :first-child { width: 100%; flex: none; }
 .app.is-collapsed .sidebar__toggle { width: 100%; }
