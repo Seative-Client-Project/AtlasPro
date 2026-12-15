@@ -226,7 +226,7 @@ input { font: inherit; color: inherit; }
 .menu__item:hover, .menu__item:focus-visible { background: var(--tile); }
 
 /* ---------- layout ---------- */
-.app { padding: 20px 48px 20px; overflow-x: clip; display: flex; flex-direction: column; gap: 32px; max-width: 1760px; margin: 0 auto; }
+.app { padding: 20px 48px 20px; overflow-x: clip; display: flex; flex-direction: column; gap: 32px; max-width: 1920px; margin: 0 auto; }
 .page { display: flex; flex-direction: column; gap: 24px; }
 .hero { display: grid; grid-template-columns: minmax(0, 720fr) minmax(0, 760fr); gap: 24px; }
 .hero__left { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
@@ -446,7 +446,7 @@ button.date-row:hover, button.member:hover { background: #f8f9fb; }
 @media (max-width: 1360px) {
   .hero { grid-template-columns: minmax(0, 1fr); }
   .bottom { grid-template-columns: minmax(0, 1fr); }
-  .bottom__right { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bottom__right { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 }
 @media (max-width: 900px) {
   .pair, .bottom__right { grid-template-columns: minmax(0, 1fr); }
@@ -479,7 +479,6 @@ button.date-row:hover, button.member:hover { background: #f8f9fb; }
   .kpi__unit, .kpi__of { font-size: 18px; }
   .chart-card, .upcoming, .finish, .ai-card { padding: 18px; }
   .side-card { padding: 18px; min-height: 0; }
-  .chart { overflow-x: auto; }
   .toasts { bottom: 16px; width: calc(100% - 24px); }
   .toast { width: 100%; }
 }
