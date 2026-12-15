@@ -212,6 +212,8 @@ button.pillbox:active { transform: scale(.99); }
 .tile__head { display: flex; align-items: center; gap: 12px; min-height: 40px; }
 .tile__open { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1px #e2e5ea; color: #14171c; transition: background .15s, box-shadow .15s, transform .15s var(--ease); }
 .tile__open:hover { background: var(--ink); color: var(--inverse); box-shadow: none; transform: rotate(45deg); }
+.tile__head .t-tile { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tile__open { margin-left: -4px; flex: none; }
 .tile__body { display: flex; flex-direction: column; gap: 8px; }
 .tile__note { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
