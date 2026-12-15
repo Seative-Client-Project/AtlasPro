@@ -182,10 +182,12 @@ button.pillbox:active { transform: scale(.99); }
 .sidebar__nav { display: flex; flex-direction: column; gap: 2px; }
 .sidebar__spacer { flex: 1; min-height: 24px; }
 .sidebar__foot { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; }
-.sidebar > .tt:has(> .sidebar__toggle) { position: absolute; z-index: 3; right: -14px; top: min(50%, calc(50vh - 52px)); translate: 0 -50%; }
-.sidebar__toggle { width: 28px; height: 28px; border-radius: var(--pill); display: grid; place-items: center; background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line); transition: background .15s, color .15s, box-shadow .15s; }
-.sidebar__toggle:hover { background: var(--ink); color: var(--inverse); box-shadow: none; }
-.sidebar__toggle:focus-visible { box-shadow: 0 0 0 1px var(--line), var(--focus); }
+.sidebar > .tt:has(> .sidebar__toggle) { position: absolute; z-index: 3; right: -16px; top: min(490px, calc(100vh - 160px)); translate: 0 -50%; }
+.app.is-collapsed .sidebar > .tt:has(> .sidebar__toggle) { top: min(455px, calc(100vh - 160px)); }
+.sidebar__toggle { width: 32px; height: 32px; border-radius: var(--pill); display: grid; place-items: center; background: var(--surface); color: var(--ink); box-shadow: 0 2px 6px rgb(0 0 0 / .08); transition: box-shadow .15s, transform .1s; }
+.sidebar__toggle:hover { box-shadow: 0 0 0 1px var(--ink), 0 2px 6px rgb(0 0 0 / .08); }
+.sidebar__toggle:active { transform: scale(.94); }
+.sidebar__toggle:focus-visible { box-shadow: 0 2px 6px rgb(0 0 0 / .08), var(--focus); }
 .nav-section { padding: 18px 14px 8px; font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; transition: opacity .2s; }
 .nav { width: 100%; display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px 0 14px; border-radius: var(--pill); color: var(--ink); font-size: 15px; font-weight: 500; white-space: nowrap; transition: background .15s, color .15s; }
 .nav .icon { color: var(--muted); transition: color .15s; }
