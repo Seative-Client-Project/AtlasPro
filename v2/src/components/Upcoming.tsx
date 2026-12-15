@@ -99,7 +99,7 @@ export const Upcoming = forwardRef<HTMLElement, Props>(function Upcoming({ items
       <div className="upcoming__head">
         <div className="upcoming__title">
           <div className="title-row"><h2 id="upcoming-title" className="t-panel">Upcoming</h2><span className="count count--blue tabular">{counts.all}</span></div>
-          <p className="t-body-l muted">Payments and lease decisions for the next 2 months</p>
+          <p className="t-body-l muted">Due within 2 months</p>
         </div>
         <div className="upcoming__tools">
           <label className="search">
