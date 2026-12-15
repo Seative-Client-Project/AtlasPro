@@ -483,8 +483,10 @@ button.date-row:hover, button.member:hover { background: #f8f9fb; }
   .toast { width: 100%; }
 }
 @media (max-width: 560px) {
-  .kpis { grid-template-columns: minmax(0, 1fr); }
-  .kpi { min-height: 0; }
+  .kpis { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 12px; scrollbar-width: none; overscroll-behavior-x: contain; margin: -6px -12px -14px; padding: 6px 12px 14px; }
+  .kpis::-webkit-scrollbar { display: none; }
+  .kpi { flex: 0 0 min(78vw, 300px); min-height: 0; scroll-snap-align: start; }
+  .kpi:hover { transform: none; }
   .chart__cols { left: 48px; }
   .chart__cols .col:nth-child(even) .col__label { visibility: hidden; }
   .toolbar > .dropdown { flex: 1 1 40%; }
