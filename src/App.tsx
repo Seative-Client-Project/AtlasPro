@@ -56,9 +56,9 @@ function Home() {
   return (
     <div className={cx('app', collapsed && 'is-collapsed')}>
       <a href="#main" className="skip-link">Skip to content</a>
-      <TopBar readings={readings} onOpenPalette={openPalette} onOpenAi={() => openAi()} onOpenMenu={() => setMobileNav(true)} collapsed={collapsed} onToggleSidebar={() => setCollapsed((c) => !c)} />
+      <TopBar readings={readings} onOpenPalette={openPalette} onOpenAi={() => openAi()} onOpenMenu={() => setMobileNav(true)} />
       <div className="body">
-        <Sidebar collapsed={collapsed} active={active} onNavigate={(id) => { setMobileNav(false); navigate(id); }} onAsk={(q) => { setMobileNav(false); openAi(q); }} mobileOpen={mobileNav} onCloseMobile={() => setMobileNav(false)} />
+        <Sidebar collapsed={collapsed} onToggle={() => setCollapsed((c) => !c)} active={active} onNavigate={(id) => { setMobileNav(false); navigate(id); }} onAsk={(q) => { setMobileNav(false); openAi(q); }} mobileOpen={mobileNav} onCloseMobile={() => setMobileNav(false)} />
         <main id="main" className="main">
           <PageHeader currency={currency} setCurrency={setCurrency} />
           <div className="content">
