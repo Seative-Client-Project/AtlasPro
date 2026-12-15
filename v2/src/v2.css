@@ -316,6 +316,8 @@ button.bill:active { transform: none; }
 .pager__btn:active:not(.pager__gap) { transform: scale(.92); }
 .pager__btn.is-active { background: var(--ink); color: var(--inverse); }
 .pager__gap { cursor: default; }
+.pager__next { background: var(--surface); color: var(--ink); }
+.pager__next:disabled { opacity: .45; cursor: default; }
 .btn--view { height: 36px; padding: 0 14px; }
 
 /* ---------- team + ask AI ---------- */
