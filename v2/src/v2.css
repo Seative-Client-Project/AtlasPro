@@ -55,7 +55,7 @@ input { font: inherit; color: inherit; }
 .title-row { display: flex; align-items: center; gap: 10px; }
 
 /* ---------- layout ---------- */
-.app { padding: 24px; display: flex; flex-direction: column; gap: 24px; max-width: 1920px; margin: 0 auto; padding-bottom: 72px; }
+.app { padding: 24px; overflow-x: clip; display: flex; flex-direction: column; gap: 24px; max-width: 1920px; margin: 0 auto; padding-bottom: 72px; }
 .page { display: flex; flex-direction: column; gap: 24px; }
 .grid { display: grid; grid-template-columns: minmax(0, 1fr) var(--side); grid-template-areas: 'overview pay' 'today side'; gap: 24px; align-items: start; }
 .area-overview { grid-area: overview; display: grid; grid-template-columns: minmax(0, 516fr) minmax(0, 548fr); gap: 24px; align-self: stretch; }

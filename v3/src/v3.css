@@ -345,6 +345,13 @@ button.date-row:hover, button.member:hover { background: #f8f9fb; }
 .upcoming__head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .upcoming__head > .stack { flex: 1; min-width: 200px; gap: 4px; }
 .upcoming__head + .toolbar { margin-top: -6px; }
+/* Tablet: keep the title, tabs and "Open accounting" on one row. */
+@container upcoming (min-width: 600px) and (max-width: 720px) {
+  .upcoming__head { flex-wrap: nowrap; gap: 8px; }
+  .upcoming__head > .stack { flex: 1 1 auto; min-width: max-content; }
+  .upcoming__head > .seg { flex: 0 1 auto; min-width: 0; }
+  .upcoming__head > .link { flex: none; }
+}
 .seg { display: flex; gap: 2px; padding: 4px; border-radius: var(--pill); background: var(--tile); overflow-x: auto; scrollbar-width: none; }
 .seg__tab { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--pill); font-size: 14px; line-height: 20px; font-weight: 500; color: var(--body); white-space: nowrap; transition: background .15s, color .15s; }
 .seg__tab:hover:not(.is-active) { background: #e9ebef; }
@@ -451,15 +458,19 @@ button.date-row:hover, button.member:hover { background: #f8f9fb; }
 }
 @media (min-width: 1200px) and (max-width: 1580px) {
   .topbar { flex-wrap: nowrap; }
-  .nav { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .nav { flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
   .nav::-webkit-scrollbar { display: none; }
-  .nav__item { padding: 0 clamp(10px, calc((100vw - 1168px) / 18), 18px); }
+  .nav__item { padding: 0 clamp(10px, calc((100vw - 1184px) / 18), 18px); }
 }
 @media (min-width: 1200px) and (max-width: 1366px) {
   .topbar { gap: 12px; }
   .topbar__left { gap: 12px; }
   .account { gap: 12px; }
-  .nav__item { padding: 0 clamp(8px, calc((100vw - 1051px) / 18), 18px); }
+  .nav__item { padding: 0 clamp(8px, calc((100vw - 1156px) / 18), 18px); }
+}
+@media (min-width: 1200px) and (max-width: 1320px) {
+  .workspace .t-ws { display: none; }
+  .nav__item { padding: 0 clamp(7px, calc((100vw - 1064px) / 18), 18px); }
 }
 /* Tablet: the menu becomes the hamburger drawer, as on phones. */
 @media (max-width: 1199px) {
