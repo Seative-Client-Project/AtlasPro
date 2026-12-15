@@ -451,7 +451,7 @@ button.item:active { transform: scale(.99); }
   .ask:not(.ask--mini) { display: none; }
   .col-right { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
   .search-trigger__text { display: none; } .search-trigger { flex: 1; justify-content: flex-start; }
-  .topbar__collapse { display: none; }
+  .topbar__collapse, .topbar .tt:has(> .topbar__collapse) { display: none; }
   .user__text { display: none; }
 }
 /* Tablet portrait: tighter KPI numbers */
