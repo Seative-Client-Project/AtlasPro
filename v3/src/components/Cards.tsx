@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import aiBubble from '../assets/ai-bubble.png';
 import { BRANCHES_TO_FINISH, KEY_DATES, SETUP, TEAM, type KeyDate } from '../data/mock';
-import { ArrowUpRight01Icon, MapsIcon, SparklesIcon } from '../icons';
+import { ArrowUpRight01Icon, MapsIcon } from '../icons';
 import { photo } from '../lib/assets';
 import { cx, daysUntil, formatDate } from '../lib/format';
 import { Button, Icon, IconButton, Skeleton } from './ui';
@@ -72,7 +72,7 @@ export function Team({ loading, onTeam, onMember }: { loading: boolean; onTeam: 
         ))}
       </div>
       <div className="card-foot">
-        <span className="t-body muted grow">{online > 1 ? `${online} people are online` : 'Nobody else is online right now'}</span>
+        <span className="t-body body grow">{online > 1 ? `${online} people are online` : 'Nobody else is online right now'}</span>
       </div>
     </section>
   );
@@ -119,15 +119,19 @@ export function AiCard({ readings, onAsk }: { readings: number; onAsk: () => voi
   return (
     <section className="card ai-card" aria-labelledby="ai-title">
       <div className="ai-card__top">
-        <span className="ai-tag"><Icon icon={SparklesIcon} size={14} />Atlaspro AI</span>
-        <span className="t-body muted mono-num">{readings} of 120 readings left</span>
+        <span className="ai-tag">{"\u2726\u00a0\u00a0Atlaspro AI"}</span>
+        <span className="t-body muted">{readings} of 120 readings left</span>
       </div>
-      <div className="ai-card__mid">
-        <img className="ai-card__img" src={aiBubble} alt="" width={115} height={90} />
-        <h2 id="ai-title" className="t-card-title ai-card__q">Ask about lease ends, notice dates, payments due or overdue, or anything else.</h2>
-        <span className="ai-ready"><span className="dot dot--teal" aria-hidden="true" />{readings > 0 ? 'Ready to answer' : 'No readings left this month'}</span>
+      <div className="ai-card__body">
+        <div className="ai-card__mid">
+          <img className="ai-card__img" src={aiBubble} alt="" width={115} height={90} />
+          <h2 id="ai-title" className="t-card-title ai-card__q">Ask about lease ends, notice dates, payments due or overdue, or anything else.</h2>
+        </div>
+        <div className="ai-card__cta">
+          <span className="ai-ready">{"\u2022\u00a0\u00a0"}{readings > 0 ? 'Ready to answer' : 'No readings left this month'}</span>
+          <Button variant="dark" className="ai-card__btn" onClick={onAsk} disabled={readings <= 0}>Ask a question</Button>
+        </div>
       </div>
-      <Button variant="dark" className="ai-card__btn" onClick={onAsk} disabled={readings <= 0}>Ask a question</Button>
     </section>
   );
 }
