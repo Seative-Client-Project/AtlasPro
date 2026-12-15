@@ -1,7 +1,7 @@
 import type { IconSvgElement } from '@hugeicons/react';
 import { forwardRef, useEffect, useMemo, useRef, useState } from 'react';
 import { branch, BRANCHES, isLease, KIND_LABEL, PEOPLE, person, type Currency, type Kind, type UpcomingItem } from '../data/mock';
-import { Alert02Icon, ArrowRight02Icon, ContractsIcon, DropletIcon, FlashIcon, InboxIcon, Money04Icon, PreferenceHorizontalIcon, RefreshIcon, Search01Icon, SearchRemoveIcon } from '../icons';
+import { Alert02Icon, ArrowRight01Icon, ContractsIcon, DropletIcon, FlashIcon, InboxIcon, Money04Icon, PreferenceHorizontalIcon, RefreshIcon, Search01Icon, SearchRemoveIcon } from '../icons';
 import { cx, daysUntil, dueLabel, formatDate, money } from '../lib/format';
 import { Button, Dropdown, Icon, Modal, Skeleton } from './ui';
 import { useToast } from './Toast';
@@ -42,7 +42,6 @@ export const Upcoming = forwardRef<HTMLElement, Props>(function Upcoming({ items
   const [type, setType] = useState<TypeFilter>('any');
   const [when, setWhen] = useState<StatusFilter>('any');
   const [page, setPage] = useState(1);
-  const [showAll, setShowAll] = useState(false);
   const [modal, setModal] = useState<{ kind: 'amount' | 'pay' | 'review'; id: string } | null>(null);
   const tableTop = useRef<HTMLDivElement>(null);
 
@@ -83,9 +82,9 @@ export const Upcoming = forwardRef<HTMLElement, Props>(function Upcoming({ items
 
   const last = Math.max(1, Math.ceil(filtered.length / PAGE));
   const cur = Math.min(page, last);
-  const rows = showAll ? filtered : filtered.slice((cur - 1) * PAGE, cur * PAGE);
-  const from = filtered.length ? (showAll ? 1 : (cur - 1) * PAGE + 1) : 0;
-  const to = showAll ? filtered.length : Math.min(cur * PAGE, filtered.length);
+  const rows = filtered.slice((cur - 1) * PAGE, cur * PAGE);
+  const from = filtered.length ? (cur - 1) * PAGE + 1 : 0;
+  const to = Math.min(cur * PAGE, filtered.length);
   const extraFilters = (type !== 'any' ? 1 : 0) + (when !== 'any' ? 1 : 0);
   const anyFilter = q || owner !== 'all' || branchFilter !== 'all' || extraFilters > 0;
   const clearAll = () => { setQ(''); setOwner('all'); setBranchFilter('all'); setType('any'); setWhen('any'); };
@@ -99,7 +98,7 @@ export const Upcoming = forwardRef<HTMLElement, Props>(function Upcoming({ items
       <div className="upcoming__head">
         <div className="upcoming__title">
           <div className="title-row"><h2 id="upcoming-title" className="t-panel">Upcoming</h2><span className="count count--blue tabular">{counts.all}</span></div>
-          <p className="t-body-l muted">Payments and lease decisions for the next 2 months</p>
+          <p className="t-body-l muted">Due within 2 months</p>
         </div>
         <div className="upcoming__tools">
           <label className="search">
@@ -110,7 +109,7 @@ export const Upcoming = forwardRef<HTMLElement, Props>(function Upcoming({ items
             items={[{ id: 'all', label: 'All', selected: owner === 'all' }, ...PEOPLE.map((p) => ({ id: p.id, label: p.name, selected: owner === p.id }))]}
             onSelect={setOwner}
             trigger={({ open: o, toggle, ref: r }) => (
-              <Button ref={r} variant="outline" className={cx('btn--tool', o && 'is-open', owner !== 'all' && 'is-filtered')} trailing="chevron" onClick={toggle} aria-expanded={o} aria-haspopup="menu">
+              <Button ref={r} variant="outline" className={cx('btn--tool', o && 'is-open', owner !== 'all' && 'is-filtered')} title={`Responsible: ${owner === 'all' ? 'All' : person(owner).name}`} trailing="chevron" onClick={toggle} aria-expanded={o} aria-haspopup="menu">
                 Responsible: {owner === 'all' ? 'All' : person(owner).name}
               </Button>
             )} />
@@ -118,7 +117,7 @@ export const Upcoming = forwardRef<HTMLElement, Props>(function Upcoming({ items
             items={[{ id: 'all', label: 'All', selected: branchFilter === 'all' }, ...BRANCHES.map((b) => ({ id: b.id, label: b.label, hint: b.city, selected: branchFilter === b.id }))]}
             onSelect={setBranchFilter}
             trigger={({ open: o, toggle, ref: r }) => (
-              <Button ref={r} variant="outline" className={cx('btn--tool', o && 'is-open', branchFilter !== 'all' && 'is-filtered')} trailing="chevron" onClick={toggle} aria-expanded={o} aria-haspopup="menu">
+              <Button ref={r} variant="outline" className={cx('btn--tool', o && 'is-open', branchFilter !== 'all' && 'is-filtered')} title={`Branch: ${branchFilter === 'all' ? 'All' : branch(branchFilter).label}`} trailing="chevron" onClick={toggle} aria-expanded={o} aria-haspopup="menu">
                 Branch: {branchFilter === 'all' ? 'All' : branch(branchFilter).label}
               </Button>
             )} />
@@ -223,15 +222,13 @@ export const Upcoming = forwardRef<HTMLElement, Props>(function Upcoming({ items
 
       <div className="upcoming__foot">
         <p className="t-body muted grow" aria-live="polite">{status === 'success' ? `Showing ${from}–${to} of ${filtered.length}` : status === 'loading' ? 'Loading…' : ' '}</p>
-        {!showAll && last > 1 && status === 'success' && (
+        {last > 1 && status === 'success' && (
           <nav className="pager" aria-label="Pages">
             {pagesFor(cur, last).map((p, k) => p === '…'
               ? <span key={'e' + k} className="pager__btn pager__gap" aria-hidden="true">…</span>
               : <button key={p} className={cx('pager__btn', p === cur && 'is-active')} aria-current={p === cur ? 'page' : undefined} aria-label={`Page ${p}`} onClick={() => goPage(p)}>{p}</button>)}
+            <button className="pager__btn pager__next" aria-label="Next page" disabled={cur >= last} onClick={() => goPage(cur + 1)}><Icon icon={ArrowRight01Icon} size={18} /></button>
           </nav>
-        )}
-        {status === 'success' && filtered.length > PAGE && (
-          <Button variant="inset" size="sm" className="btn--view btn--arrow" trailing={ArrowRight02Icon} onClick={() => setShowAll((s) => !s)}>{showAll ? 'Show pages' : 'View all'}</Button>
         )}
       </div>
 

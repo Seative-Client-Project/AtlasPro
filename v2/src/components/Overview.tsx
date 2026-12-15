@@ -38,12 +38,12 @@ export function KpiTiles({ loading, overdueCount, oldestLate, keyDates, onNaviga
 }) {
   return (
     <section className="tiles" aria-label="Portfolio figures">
-      <Tile icon={Store01Icon} title="Branches" value={KPI.branches} trend={<Trend tone="green">{KPI.toFinish} to finish</Trend>} note={`in ${KPI.cities} cities`} loading={loading} />
+      <Tile icon={Store01Icon} title="Branches" value={KPI.branches} trend={<Trend tone="green">{KPI.toFinish} to finish</Trend>} note={`in ${KPI.cities} cities`} loading={loading} onOpen={() => onNavigate('Branches')} />
       <Tile icon={House01Icon} title="Acquisitions" value={KPI.acquisitionsOpened} of={KPI.acquisitionsGoal} trend={<Trend tone="green">{KPI.acquisitionsOpened} opened</Trend>} note="2026 goal" loading={loading} onOpen={() => onNavigate('Expansion')} />
-      <Tile icon={ContractsIcon} title="Active leases" value={KPI.activeLeases} trend={<Trend tone="orange">{keyDates} dates</Trend>} note="in the next 90 days" loading={loading} />
+      <Tile icon={ContractsIcon} title="Active leases" value={KPI.activeLeases} trend={<Trend tone="orange">{keyDates} dates</Trend>} note="in the next 90 days" loading={loading} onOpen={() => onNavigate('Leases')} />
       <Tile icon={Wallet01Icon} title="Overdue bills" value={overdueCount}
         trend={overdueCount > 0 ? <Trend tone="red">{oldestLate} {oldestLate === 1 ? 'day' : 'days'}</Trend> : <Trend tone="green">All paid</Trend>}
-        note={overdueCount > 0 ? 'oldest bill late' : 'nothing late'} loading={loading} />
+        note={overdueCount > 0 ? 'oldest bill late' : 'nothing late'} loading={loading} onOpen={() => onNavigate('Accounting')} />
     </section>
   );
 }

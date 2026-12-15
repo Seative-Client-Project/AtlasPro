@@ -130,7 +130,17 @@ export function Sidebar({ collapsed, onToggle, active, onNavigate, onAsk, mobile
         <IconButton icon={Cancel01Icon} label="Close menu" variant="surface" size={40} iconSize={18} onClick={onCloseMobile} tooltip={false} />
       </div>
       <div className="sidebar__nav">
-        {NAV.map((n) => (typeof n === 'string' ? <div key={n} className="nav-section">{n}</div> : item(n)))}
+        {NAV.map((n, i) => (typeof n === 'string' ? <div key={n} className="nav-section">{n}</div>
+          : i === 0 ? (
+            <div key={n.id} className="sidebar__home">
+              {item(n)}
+              <Tooltip side="right" text={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
+                <button className="sidebar__toggle" onClick={onToggle} aria-expanded={!collapsed} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
+                  <Icon icon={collapsed ? SidebarRightIcon : SidebarLeftIcon} size={20} />
+                </button>
+              </Tooltip>
+            </div>
+          ) : item(n)))}
       </div>
       <div className="sidebar__spacer" />
       {collapsed ? (
@@ -153,12 +163,6 @@ export function Sidebar({ collapsed, onToggle, active, onNavigate, onAsk, mobile
       )}
       <div className="sidebar__foot">
         {item({ id: 'help', label: 'Help & support', icon: HeadsetIcon })}
-        <Tooltip side="right" text={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
-          <button className="nav" onClick={onToggle} aria-expanded={!collapsed} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
-            <Icon icon={collapsed ? SidebarRightIcon : SidebarLeftIcon} size={20} />
-            <span className="nav__label">Collapse sidebar</span>
-          </button>
-        </Tooltip>
       </div>
     </nav>
     </>

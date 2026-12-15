@@ -11,7 +11,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource/anek-latin": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
     "@hugeicons/core-free-icons": "^4.5.0",
     "@hugeicons/react": "^1.1.11",
     "react": "^19.3.1",

@@ -1,6 +1,7 @@
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
 import { ArrowDown01Icon, Cancel01Icon, Tick02Icon } from '../icons';
-import { useCallback, useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { cx } from '../lib/format';
 import { useClickOutside } from '../lib/hooks';
 
@@ -59,12 +60,55 @@ export function Skeleton({ w, h = 14, r = 8, className }: { w?: number | string;
   return <span className={cx('skeleton', className)} style={{ width: w ?? '100%', height: h, borderRadius: r }} aria-hidden="true" />;
 }
 
-export function Tooltip({ text, side = 'top', children }: { text: ReactNode; side?: 'top' | 'bottom' | 'right'; children: ReactNode }) {
+type TipSide = 'top' | 'bottom' | 'right';
+/* Places a bubble next to its anchor in viewport coordinates: flips to the other side when there is no room and stays 8px inside the screen. */
+function placeTip(a: DOMRect, b: DOMRect, side: TipSide) {
+  const m = 8, gap = side === 'right' ? 10 : 8, vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
+  let s: TipSide = side;
+  if (s === 'top' && a.top - gap - b.height < m) s = 'bottom';
+  else if (s === 'bottom' && a.bottom + gap + b.height > vh - m) s = 'top';
+  else if (s === 'right' && a.right + gap + b.width > vw - m) s = a.top - gap - b.height >= m ? 'top' : 'bottom';
+  let x: number, y: number;
+  if (s === 'right') { x = a.right + gap; y = a.top + a.height / 2 - b.height / 2; }
+  else { x = a.left + a.width / 2 - b.width / 2; y = s === 'top' ? a.top - gap - b.height : a.bottom + gap; }
+  x = Math.min(Math.max(x, m), vw - m - b.width);
+  y = Math.min(Math.max(y, m), vh - m - b.height);
+  return { x: Math.round(x), y: Math.round(y), s };
+}
+
+/* Tooltip bubbles render in a fixed layer on document.body, so no card, sticky sidebar or overflow can cover or clip them. */
+export function Tooltip({ text, side = 'top', children }: { text: ReactNode; side?: TipSide; children: ReactNode }) {
   const id = useId();
+  const anchor = useRef<HTMLSpanElement>(null);
+  const bubble = useRef<HTMLSpanElement>(null);
+  const timer = useRef<number | undefined>(undefined);
+  const [open, setOpen] = useState(false);
+  const show = () => {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => {
+      const el = anchor.current;
+      if (el && !el.closest('.dropdown')?.querySelector('.menu')) setOpen(true);
+    }, 250);
+  };
+  const hide = () => { window.clearTimeout(timer.current); setOpen(false); };
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  useLayoutEffect(() => {
+    if (!open || !anchor.current || !bubble.current) return;
+    const b = bubble.current;
+    const p = placeTip(anchor.current.getBoundingClientRect(), b.getBoundingClientRect(), side);
+    b.style.left = `${p.x}px`; b.style.top = `${p.y}px`;
+    b.dataset.side = p.s;
+    const raf = requestAnimationFrame(() => b.classList.add('is-shown'));
+    const close = () => setOpen(false);
+    window.addEventListener('scroll', close, true);
+    window.addEventListener('resize', close);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', close, true); window.removeEventListener('resize', close); };
+  }, [open, side, text]);
   return (
-    <span className={cx('tt', `tt--${side}`)} aria-describedby={id}>
+    <span ref={anchor} className={cx('tt', `tt--${side}`)} aria-describedby={open ? id : undefined}
+      onMouseEnter={show} onMouseLeave={hide} onFocus={show} onBlur={hide} onPointerDown={hide} onKeyDown={(e) => e.key === 'Escape' && hide()}>
       {children}
-      <span role="tooltip" id={id} className="tt__bubble">{text}</span>
+      {open && createPortal(<span ref={bubble} role="tooltip" id={id} className="tt__bubble">{text}</span>, document.body)}
     </span>
   );
 }
