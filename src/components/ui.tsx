@@ -63,7 +63,7 @@ export function Skeleton({ w, h = 14, r = 8, className }: { w?: number | string;
 type TipSide = 'top' | 'bottom' | 'right';
 /* Places a bubble next to its anchor in viewport coordinates: flips to the other side when there is no room and stays 8px inside the screen. */
 function placeTip(a: DOMRect, b: DOMRect, side: TipSide) {
-  const m = 8, gap = side === 'right' ? 10 : 8, vw = window.innerWidth, vh = window.innerHeight;
+  const m = 8, gap = side === 'right' ? 10 : 8, vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
   let s: TipSide = side;
   if (s === 'top' && a.top - gap - b.height < m) s = 'bottom';
   else if (s === 'bottom' && a.bottom + gap + b.height > vh - m) s = 'top';
