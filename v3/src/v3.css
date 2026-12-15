@@ -436,9 +436,24 @@ button.date-row:hover, button.member:hover { background: #f8f9fb; }
 /* ============================================================
    Responsive
    ============================================================ */
-/* Laptop: nav moves to its own full-width row. */
+/* Smaller desktops: the top bar stays on one line; nav items tighten to fit. */
 @media (max-width: 1580px) {
   .app { padding: 20px 32px 64px; }
+}
+@media (min-width: 1200px) and (max-width: 1580px) {
+  .topbar { flex-wrap: nowrap; }
+  .nav { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav__item { padding: 0 clamp(10px, calc((100vw - 1168px) / 18), 18px); }
+}
+@media (min-width: 1200px) and (max-width: 1366px) {
+  .topbar { gap: 12px; }
+  .topbar__left { gap: 12px; }
+  .account { gap: 12px; }
+  .nav__item { padding: 0 clamp(8px, calc((100vw - 1051px) / 18), 18px); }
+}
+/* Tablet: nav moves to its own full-width row. */
+@media (max-width: 1199px) {
   .topbar { flex-wrap: wrap; row-gap: 14px; }
   .nav { order: 10; width: 100%; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
   .nav::-webkit-scrollbar { display: none; }
