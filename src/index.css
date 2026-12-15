@@ -146,13 +146,9 @@ button.pillbox:active { transform: scale(.99); }
 
 /* ---------- tooltip ---------- */
 .tt { position: relative; display: inline-flex; }
-.tt__bubble { position: absolute; z-index: 40; pointer-events: none; background: var(--ink); color: var(--inverse); font-size: 13px; line-height: 1.35; padding: 7px 10px; border-radius: 10px; white-space: nowrap; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s var(--ease); transition-delay: 0s; }
-.tt:hover > .tt__bubble, .tt:focus-within > .tt__bubble { opacity: 1; transform: none; transition-delay: .25s; }
-.tt--top > .tt__bubble { bottom: calc(100% + 8px); left: 50%; translate: -50% 0; }
-.tt--bottom > .tt__bubble { top: calc(100% + 8px); left: 50%; translate: -50% 0; }
-.tt--right > .tt__bubble { left: calc(100% + 10px); top: 50%; translate: 0 -50%; transform: translateX(-4px); }
-.tt--right:hover > .tt__bubble, .tt--right:focus-within > .tt__bubble { transform: none; }
-.dropdown:has(.menu) .tt__bubble { display: none; }
+.tt__bubble { position: fixed; z-index: 200; left: 0; top: 0; pointer-events: none; background: var(--ink); color: var(--inverse); font-size: 13px; line-height: 1.35; padding: 7px 10px; border-radius: 10px; width: max-content; max-width: min(320px, calc(100vw - 16px)); opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s var(--ease); }
+.tt__bubble[data-side="top"] { transform: translateY(4px); } .tt__bubble[data-side="bottom"] { transform: translateY(-4px); } .tt__bubble[data-side="right"] { transform: translateX(-4px); }
+.tt__bubble.is-shown { opacity: 1; transform: none; }
 
 /* ---------- dropdown menu ---------- */
 .dropdown { position: relative; }
