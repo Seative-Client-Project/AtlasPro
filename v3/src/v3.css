@@ -452,11 +452,16 @@ button.date-row:hover, button.member:hover { background: #f8f9fb; }
   .account { gap: 12px; }
   .nav__item { padding: 0 clamp(8px, calc((100vw - 1051px) / 18), 18px); }
 }
-/* Tablet: nav moves to its own full-width row. */
+/* Tablet: the menu becomes the hamburger drawer, as on phones. */
 @media (max-width: 1199px) {
-  .topbar { flex-wrap: wrap; row-gap: 14px; }
-  .nav { order: 10; width: 100%; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
-  .nav::-webkit-scrollbar { display: none; }
+  .topbar { flex-wrap: nowrap; gap: 12px; }
+  .icon-btn.topbar__menu { display: grid; background: var(--surface); box-shadow: var(--shadow-card); }
+  .topbar__left { margin-right: auto; }
+  .nav { position: fixed; inset: 0 auto 0 0; z-index: 85; width: min(300px, 84vw); height: auto; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 4px; padding: 16px; border-radius: 0 24px 24px 0; transform: translateX(-105%); transition: transform .3s var(--ease); overflow-y: auto; box-shadow: var(--shadow-pop); }
+  .nav.is-open { transform: none; }
+  .nav__mobile-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .nav-scrim { display: block; position: fixed; inset: 0; z-index: 84; background: rgb(15 18 25 / .3); opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .nav-scrim.is-open { opacity: 1; pointer-events: auto; }
 }
 @media (max-width: 1360px) {
   .hero { grid-template-columns: minmax(0, 1fr); }
